@@ -151,7 +151,7 @@ export default Plugin.define({
         const digest = lib.buildDigest(event.messages, opts, { sessionID: event.sessionID, turns })
         st.handoff = digest
         saveHandoff(digest, event.sessionID, turns, "digest")
-        log(`已达硬上限 ${opts.hardLimit}（当前 ${turns}）且没有交接文档，用自动摘录压缩`)
+        log(`已达上限 ${opts.hardLimit}（当前 ${turns}）且没有交接文档，用自动摘录压缩`)
         await requestCompaction(event.sessionID, st, "hard-limit")
         return
       }
